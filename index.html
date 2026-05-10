@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لحبيبتي الغالية 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Changa:wght@400;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Changa", system-ui, sans-serif;
+        background: #160011;
+        overflow: hidden;
+      }
+
+      .romantic-sky {
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 18% 16%,
+            rgba(255, 191, 57, 0.26),
+            transparent 17%
+          ),
+          radial-gradient(
+            circle at 84% 10%,
+            rgba(255, 77, 150, 0.28),
+            transparent 20%
+          ),
+          radial-gradient(
+            circle at 50% 88%,
+            rgba(255, 102, 130, 0.22),
+            transparent 31%
+          ),
+          linear-gradient(135deg, #180012 0%, #4d062f 47%, #d94368 100%);
+      }
+
+      .romantic-sky::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.28) 1px,
+          transparent 1px
+        );
+        background-size: 44px 44px;
+        opacity: 0.14;
+      }
+
+      .cinematic-light {
+        position: fixed;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+
+      .cinematic-light-one {
+        right: -90px;
+        top: -100px;
+        width: 290px;
+        height: 290px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 202, 75, 0.34),
+          transparent 68%
+        );
+      }
+
+      .cinematic-light-two {
+        left: -110px;
+        bottom: -130px;
+        width: 360px;
+        height: 360px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 54, 135, 0.26),
+          transparent 70%
+        );
+      }
+
+      .love-card {
+        transform-style: preserve-3d;
+        box-shadow:
+          0 30px 70px rgba(30, 0, 22, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      }
+
+      .particle-stage {
+        perspective: 900px;
+      }
+
+      .particle {
+        position: absolute;
+        opacity: 0.74;
+        transform-style: preserve-3d;
+        animation: softFloat var(--duration) ease-in-out var(--delay) infinite;
+      }
+
+      .particle-sun {
+        opacity: 0.86;
+      }
+
+      .heart-shape {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-45deg) translateZ(0);
+        background:
+          radial-gradient(
+            circle at 32% 28%,
+            rgba(255, 255, 255, 0.82),
+            transparent 12%
+          ),
+          linear-gradient(135deg, #ffa3c3 0%, #ff2d7c 43%, #b90043 100%);
+        border-radius: 18% 18% 8% 18%;
+        box-shadow:
+          inset -5px -7px 13px rgba(91, 0, 31, 0.32),
+          inset 5px 5px 11px rgba(255, 255, 255, 0.32),
+          0 8px 18px rgba(255, 30, 113, 0.34);
+      }
+
+      .heart-shape::before,
+      .heart-shape::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .heart-shape::before {
+        top: -50%;
+        left: 0;
+      }
+
+      .heart-shape::after {
+        left: 50%;
+        top: 0;
+      }
+
+      .sun-shape {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background:
+          radial-gradient(
+            circle at 34% 28%,
+            rgba(255, 255, 255, 0.92),
+            transparent 13%
+          ),
+          radial-gradient(
+            circle at 50% 50%,
+            #fff6a4 0%,
+            #ffd23f 48%,
+            #ff8c00 78%,
+            #e95b00 100%
+          );
+        box-shadow:
+          0 0 10px rgba(255, 211, 64, 0.72),
+          0 0 20px rgba(255, 138, 0, 0.34),
+          inset -4px -6px 12px rgba(178, 68, 0, 0.25),
+          inset 5px 5px 13px rgba(255, 255, 255, 0.55);
+      }
+
+      .sun-shape::before {
+        content: "";
+        position: absolute;
+        inset: -22%;
+        background: conic-gradient(
+          from 0deg,
+          transparent 0 10deg,
+          rgba(255, 209, 55, 0.78) 10deg 17deg,
+          transparent 17deg 32deg
+        );
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      .hero-3d {
+        position: relative;
+        display: grid;
+        min-height: 330px;
+        place-items: center;
+        perspective: 950px;
+        transform-style: preserve-3d;
+      }
+
+      .heart-3d-stack {
+        position: relative;
+        width: clamp(138px, 26vw, 230px);
+        height: clamp(138px, 26vw, 230px);
+        transform-style: preserve-3d;
+        animation: heartTurn 6.5s ease-in-out infinite;
+      }
+
+      .heart-layer {
+        position: absolute;
+        inset: 0;
+      }
+
+      .heart-layer:nth-child(1) {
+        transform: translateZ(-32px) rotate(-45deg);
+        filter: brightness(0.58);
+      }
+      .heart-layer:nth-child(2) {
+        transform: translateZ(-24px) rotate(-45deg);
+        filter: brightness(0.66);
+      }
+      .heart-layer:nth-child(3) {
+        transform: translateZ(-16px) rotate(-45deg);
+        filter: brightness(0.76);
+      }
+      .heart-layer:nth-child(4) {
+        transform: translateZ(-8px) rotate(-45deg);
+        filter: brightness(0.88);
+      }
+      .heart-layer:nth-child(5) {
+        transform: translateZ(0) rotate(-45deg);
+      }
+      .heart-layer:nth-child(6) {
+        transform: translateZ(8px) rotate(-45deg);
+        filter: brightness(1.05);
+      }
+      .heart-layer:nth-child(7) {
+        transform: translateZ(16px) rotate(-45deg);
+        filter: brightness(1.12);
+      }
+      .heart-layer:nth-child(8) {
+        transform: translateZ(24px) rotate(-45deg);
+        filter: brightness(1.17);
+      }
+      .heart-layer:nth-child(9) {
+        transform: translateZ(32px) rotate(-45deg);
+        filter: brightness(1.22);
+      }
+
+      .orbit {
+        position: absolute;
+        width: 54px;
+        height: 54px;
+        transform-style: preserve-3d;
+      }
+
+      .orbit-one {
+        animation: orbitOne 7.8s linear infinite;
+      }
+
+      .orbit-two {
+        width: 38px;
+        height: 38px;
+        animation: orbitTwo 9.5s linear infinite reverse;
+      }
+
+      .floor-reflection {
+        position: absolute;
+        bottom: 20px;
+        width: 260px;
+        height: 44px;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse,
+          rgba(255, 71, 143, 0.26),
+          transparent 70%
+        );
+        filter: blur(2px);
+        transform: rotateX(72deg) translateZ(-80px);
+      }
+
+      .yes-button {
+        background: linear-gradient(135deg, #ff5da3, #ff1f69, #ff8b3d);
+        box-shadow:
+          0 15px 36px rgba(255, 39, 114, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        transform-style: preserve-3d;
+      }
+
+      .no-button {
+        background: linear-gradient(135deg, #fff5bf, #ffd660);
+        box-shadow:
+          0 15px 30px rgba(255, 215, 80, 0.27),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        cursor: not-allowed;
+        transform-style: preserve-3d;
+        transition: all 0.3s ease;
+      }
+
+      .success-card {
+        transform-style: preserve-3d;
+      }
+
+      .success-card::before {
+        content: "";
+        position: absolute;
+        inset: -24%;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          rgba(255, 255, 255, 0.28),
+          transparent,
+          rgba(255, 245, 132, 0.24),
+          transparent
+        );
+        animation: spin 9s linear infinite;
+      }
+
+      .kiss-particle {
+        animation: kissFloat 4.2s ease-in-out infinite;
+      }
+
+      @keyframes softFloat {
+        0%,
+        100% {
+          transform: translate3d(0, 0, var(--depth)) rotateZ(var(--rotate))
+            rotateY(-14deg) scale(1);
+        }
+        50% {
+          transform: translate3d(var(--drift), -34px, calc(var(--depth) + 90px))
+            rotateZ(calc(var(--rotate) + 18deg)) rotateY(16deg) scale(1.08);
+        }
+      }
+
+      @keyframes heartTurn {
+        0%,
+        100% {
+          transform: rotateX(12deg) rotateY(-20deg) translateY(0);
+        }
+        50% {
+          transform: rotateX(5deg) rotateY(24deg) translateY(-12px);
+        }
+      }
+
+      @keyframes orbitOne {
+        from {
+          transform: rotateY(0deg) rotateX(12deg) translateZ(155px)
+            rotateY(0deg);
+        }
+        to {
+          transform: rotateY(360deg) rotateX(12deg) translateZ(155px)
+            rotateY(-360deg);
+        }
+      }
+
+      @keyframes orbitTwo {
+        from {
+          transform: rotateY(0deg) rotateX(-18deg) translateZ(125px)
+            rotateY(0deg);
+        }
+        to {
+          transform: rotateY(360deg) rotateX(-18deg) translateZ(125px)
+            rotateY(-360deg);
+        }
+      }
+
+      @keyframes kissFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-14px) scale(1.08);
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-3d {
+          min-height: 250px;
+        }
+        .particle {
+          opacity: 0.52;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#160011] text-white selection:bg-pink-300 selection:text-rose-950"
+  >
+    <div class="romantic-sky"></div>
+    <div class="cinematic-light cinematic-light-one"></div>
+    <div class="cinematic-light cinematic-light-two"></div>
+
+    <div
+      class="particle-stage pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      id="particleStage"
+    ></div>
+
+    <section
+      class="relative z-10 grid min-h-screen place-items-center px-4 py-8"
+    >
+      <div
+        class="love-card grid w-full max-w-5xl items-center gap-4 rounded-[2rem] border border-white/18 bg-white/[0.09] p-5 shadow-2xl backdrop-blur-md md:grid-cols-[1fr_.9fr] md:p-8 lg:p-10"
+      >
+        <div class="order-2 md:order-1">
+          <div
+            class="mb-6 flex items-center justify-center gap-3 md:justify-start"
+          >
+            <div class="heart-shape small"></div>
+            <span
+              class="rounded-full border border-pink-200/35 bg-pink-500/14 px-5 py-2 text-sm font-bold text-pink-100 shadow-lg shadow-pink-900/20"
+            >
+              رسالة 3D مخصوص لحبيبتي
+            </span>
+            <div class="sun-shape small"></div>
+          </div>
+
+          <h1
+            class="text-center text-4xl font-black leading-tight text-white drop-shadow-[0_6px_20px_rgba(255,55,143,.52)] sm:text-6xl md:text-right"
+          >
+            هل بتحبيني؟
+          </h1>
+
+          <div
+            class="relative mx-auto mt-10 flex min-h-32 max-w-xl flex-col items-center justify-center gap-5 sm:flex-row md:mx-0 md:justify-start"
+          >
+            <button
+              onclick="chooseYes()"
+              class="yes-button rounded-full px-8 py-5 text-xl font-black text-white shadow-2xl transition focus:outline-none focus:ring-4 focus:ring-pink-200"
+            >
+              آه بحبك جدًا ❤️
+            </button>
+
+            <button
+              id="noBtn"
+              class="no-button rounded-full px-8 py-5 text-xl font-black text-rose-950 shadow-2xl focus:outline-none"
+            >
+              لا
+            </button>
+          </div>
+
+          <div
+            class="mt-7 rounded-3xl border border-white/12 bg-black/16 p-4 text-center shadow-inner md:text-right"
+          >
+            <p class="text-sm font-bold text-pink-100">
+              لوحة معرفة الاختيار عندك:
+            </p>
+            <div
+              class="mt-3 min-h-12 space-y-2 text-sm text-white/82"
+              id="choiceLog"
+            >
+              <p>لسه مستنيين الإجابة... والـ لا مصمم يهرب 😄</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 md:order-2">
+          <div class="hero-3d">
+            <div class="orbit orbit-one"><div class="sun-shape"></div></div>
+            <div class="orbit orbit-two"><div class="heart-shape"></div></div>
+            <div class="heart-3d-stack">
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+              <div class="heart-layer"><div class="heart-shape"></div></div>
+            </div>
+            <div class="floor-reflection"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div
+      id="successModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/78 p-4 backdrop-blur-sm"
+    >
+      <div
+        class="success-card relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-pink-100/35 bg-gradient-to-br from-pink-500 via-rose-500 to-orange-400 p-7 text-center shadow-[0_0_70px_rgba(255,75,145,.55)] sm:p-10"
+      >
+        <div class="absolute inset-0 opacity-24">
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 0%; top: 0%; animation-delay: 0s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 37%; top: 53%; animation-delay: -0.28s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 74%; top: 6%; animation-delay: -0.56s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 11%; top: 59%; animation-delay: -0.84s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 48%; top: 12%; animation-delay: -1.12s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 85%; top: 65%; animation-delay: -1.4s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 22%; top: 18%; animation-delay: -1.68s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 59%; top: 71%; animation-delay: -1.96s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 96%; top: 24%; animation-delay: -2.24s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 33%; top: 77%; animation-delay: -2.52s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 70%; top: 30%; animation-delay: -2.8s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 7%; top: 83%; animation-delay: -3.08s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 44%; top: 36%; animation-delay: -3.36s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 81%; top: 89%; animation-delay: -3.64s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 18%; top: 42%; animation-delay: -3.92s"
+            >💋</span
+          >
+          <span
+            class="kiss-particle absolute text-2xl"
+            style="left: 55%; top: 95%; animation-delay: -4.2s"
+            >💋</span
+          >
+        </div>
+
+        <div class="relative z-10">
+          <div
+            class="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-white/25 shadow-inner"
+          >
+            <span class="text-6xl">😘</span>
+          </div>
+
+          <h2 class="text-4xl font-black leading-tight text-white sm:text-6xl">
+            وأنا بعشقك يا غيبوبتي
+          </h2>
+
+          <p class="mt-5 text-3xl leading-relaxed sm:text-5xl">
+            💋💋💋💋💋💋💋
+          </p>
+
+          <div class="mt-7 grid gap-3 sm:grid-cols-2">
+            <div
+              class="rounded-2xl bg-white/18 p-4 font-bold text-white shadow-lg backdrop-blur-sm"
+            >
+              بوسة على خدك يا غيبوبتي 😘
+            </div>
+            <div
+              class="rounded-2xl bg-white/18 p-4 font-bold text-white shadow-lg backdrop-blur-sm"
+            >
+              إنتِ أجمل صدفة في حياتي ❤️
+            </div>
+            <div
+              class="rounded-2xl bg-white/18 p-4 font-bold text-white shadow-lg backdrop-blur-sm"
+            >
+              بحبك قد الشمس والقلوب كلها ☀️
+            </div>
+            <div
+              class="rounded-2xl bg-white/18 p-4 font-bold text-white shadow-lg backdrop-blur-sm"
+            >
+              يا أحلى حب في الدنيا كلها 💋
+            </div>
+          </div>
+
+          <button
+            onclick="closeModal()"
+            class="mt-8 rounded-full bg-white px-7 py-3 font-black text-rose-600 shadow-xl transition hover:scale-105"
+          >
+            أرجع للقلوب تاني ❤️
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let escapeCount = 0;
+      let choiceLog = [];
+
+      // إنشاء القلوب والشموس المتطايرة
+      function createParticles() {
+        const container = document.getElementById("particleStage");
+        for (let i = 0; i < 42; i++) {
+          const particle = document.createElement("div");
+          particle.className = `particle particle-${i % 4 === 0 ? "sun" : "heart"}`;
+          particle.style.setProperty("--left", `${(i * 23 + 11) % 100}%`);
+          particle.style.setProperty("--top", `${(i * 31 + 7) % 100}%`);
+          particle.style.setProperty(
+            "--size",
+            `${i % 4 === 0 ? 18 + (i % 5) * 5 : 15 + (i % 7) * 5}px`,
+          );
+          particle.style.setProperty("--delay", `${(i % 9) * -0.75}s`);
+          particle.style.setProperty("--duration", `${9 + (i % 8)}s`);
+          particle.style.setProperty("--depth", `${-180 + (i % 9) * 42}px`);
+          particle.style.setProperty("--drift", `${i % 2 === 0 ? 26 : -26}px`);
+          particle.style.setProperty("--rotate", `${(i * 29) % 360}deg`);
+
+          const shape = document.createElement("div");
+          shape.className = i % 4 === 0 ? "sun-shape" : "heart-shape";
+          particle.appendChild(shape);
+          container.appendChild(particle);
+        }
+      }
+
+      // تحريك زر "لا"
+      function runAway() {
+        const button = document.getElementById("noBtn");
+        const safeX = ((escapeCount * 127) % 260) - 130;
+        const safeY = ((escapeCount * 83) % 180) - 90;
+        const x = Math.abs(safeX) < 65 ? safeX + 120 : safeX;
+        const y = Math.abs(safeY) < 45 ? safeY - 90 : safeY;
+
+        button.style.position = "fixed";
+        button.style.left = `${Math.random() * (window.innerWidth - 150)}px`;
+        button.style.top = `${Math.random() * (window.innerHeight - 50)}px`;
+        button.style.transform = `translate(${x}px, ${y}px) rotateZ(${escapeCount * 10}deg) rotateY(${escapeCount * 12}deg)`;
+
+        escapeCount++;
+        updateChoiceLog("حاولت تختار لا... بس الزرار هرب بشكل ناعم 😄");
+      }
+
+      // تحديث لوحة الاختيارات
+      function updateChoiceLog(message) {
+        choiceLog.unshift(message);
+        if (choiceLog.length > 4) choiceLog.pop();
+
+        const logDiv = document.getElementById("choiceLog");
+        logDiv.innerHTML = choiceLog.map((msg) => `<p>${msg}</p>`).join("");
+      }
+
+      // اختيار "نعم"
+      function chooseYes() {
+        updateChoiceLog("اختارت: آه بحبك جدًا ❤️");
+        document.getElementById("successModal").classList.remove("hidden");
+        document.getElementById("successModal").classList.add("flex");
+      }
+
+      // إغلاق النافذة
+      function closeModal() {
+        document.getElementById("successModal").classList.add("hidden");
+        document.getElementById("successModal").classList.remove("flex");
+      }
+
+      // تهيئة الصفحة
+      window.onload = function () {
+        createParticles();
+
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseenter", runAway);
+        noBtn.addEventListener("mousemove", runAway);
+        noBtn.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          runAway();
+        });
+        noBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          runAway();
+        });
+      };
+
+      // منع الزر من العودة لمكانه الأصلي
+      window.onresize = function () {
+        const noBtn = document.getElementById("noBtn");
+        if (noBtn.style.position === "fixed") {
+          runAway();
+        }
+      };
+    </script>
+  </body>
+</html>
